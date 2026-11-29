@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>schemaguard — validate JSON against a schema</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">schemaguard</span>
+    <span class="tagline">validate JSON against a schema — fully client-side, zero dependencies</span>
+  </header>
+
+  <main class="layout">
+    <section class="pane">
+      <div class="pane-head"><h2>Schema</h2>
+        <div class="pane-actions"><button id="sampleBtn" type="button">Sample</button></div>
+      </div>
+      <textarea id="schema" spellcheck="false"></textarea>
+    </section>
+
+    <section class="pane">
+      <div class="pane-head"><h2>JSON data</h2>
+        <div class="pane-actions"><button id="sampleDataBtn" type="button">Sample</button></div>
+      </div>
+      <textarea id="data" spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <section class="result" id="result" aria-live="polite"></section>
+
+  <footer class="foot">
+    Keywords supported: type (single or list), enum, const, required, properties,
+    additionalProperties (false or schema), min/maxProperties, items, min/maxItems,
+    uniqueItems, minLength/maxLength, pattern, minimum/maximum (incl. exclusive),
+    multipleOf, allOf/anyOf/oneOf/not and formats (email, date, time, date-time, uri, uuid).
+    Errors are reported with JSON Pointer paths. Nothing is uploaded.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
